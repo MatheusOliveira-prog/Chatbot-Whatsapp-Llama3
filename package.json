@@ -1,0 +1,16 @@
+{
+  "name": "chatbot-whatsapp-llama3",
+  "version": "1.0.0",
+  "description": "Chatbot para WhatsApp que responde mensagens com o Llama 3 rodando localmente via Ollama",
+  "main": "App.js",
+  "scripts": {
+    "start": "node App.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.7.24",
+    "axios": "^1.7.0",
+    "express": "^4.21.0"
+  }
+}

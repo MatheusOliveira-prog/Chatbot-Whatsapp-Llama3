@@ -1,19 +1,53 @@
-# Chatbot-Whatsapp-Llama3
+# 🤖 Chatbot WhatsApp + Llama 3
 
-Para funcionamento é necessario que tenha o Ollama na maquina rodando Llama3 durante o uso;
+Chatbot que responde mensagens do WhatsApp usando o **Llama 3 rodando localmente** com o [Ollama](https://ollama.com) — sem API paga e sem enviar as conversas para serviços de terceiros.
 
-Para funcionamento é necessario que esteja em funcionamento ambos os programas, App.js e App.py
+## Como funciona
 
-Para funcionamento crie uma pasta com seguinte nome: auth_info;
+```
+WhatsApp ──► App.js (Node.js + Baileys) ──► App.py (Flask) ──► Ollama (Llama 3)
+   ▲                                                                   │
+   └────────────────────────── resposta ◄──────────────────────────────┘
+```
 
-Toda vez que for utilizar é necessario a limpeza da pasta, pois é o local onde salva todo o acesso ao whatsapp.
+- **`App.js`** conecta ao WhatsApp com a biblioteca [Baileys](https://github.com/WhiskeySockets/Baileys) (login por QR Code), recebe as mensagens e devolve a resposta ao contato.
+- **`App.py`** é uma API Flask (`POST /responder`) que repassa o texto ao Ollama e retorna a resposta gerada pelo modelo.
+- O **Ollama** executa o Llama 3 na própria máquina.
 
-Para funcionamento é necessario:
+## Tecnologias
 
-Python
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
 
-Node.js
+## Pré-requisitos
 
-Ollama
+- [Node.js](https://nodejs.org) 18+
+- [Python](https://www.python.org) 3.10+
+- [Ollama](https://ollama.com) com o modelo baixado: `ollama pull llama3`
 
-Git
+## Como rodar
+
+```bash
+# 1. Instalar as dependências
+npm install
+pip install -r requirements.txt
+
+# 2. Deixar o Ollama rodando (em um terminal)
+ollama serve
+
+# 3. Subir a API Flask (em outro terminal)
+python App.py
+
+# 4. Subir o bot do WhatsApp (em outro terminal)
+npm start
+```
+
+Na primeira execução aparece um **QR Code** no terminal: escaneie pelo WhatsApp em **Aparelhos conectados → Conectar um aparelho**.
+
+## Observações
+
+- A sessão do WhatsApp fica salva na pasta `auth_info/` (ignorada pelo Git). Para conectar outro número, apague essa pasta.
+- O bot responde a **todas** as mensagens recebidas pelo número conectado — use um número de teste.
+- Portas usadas: `3000` (status do bot em `/status`), `5000` (API Flask) e `11434` (Ollama).
