@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>🤖 Chatbot WhatsApp + Llama 3</h1>
+<h1>Chatbot WhatsApp + Llama 3</h1>
 
 <p><b>Bot de WhatsApp que responde com IA rodando 100% na sua máquina</b></p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p>
-  💬 WhatsApp via Baileys &nbsp;•&nbsp; 🦙 Llama 3 local &nbsp;•&nbsp; 🔒 Sem API paga
+  WhatsApp via Baileys &nbsp;•&nbsp; Llama 3 local &nbsp;•&nbsp; Sem API paga
 </p>
 
 </div>
@@ -22,7 +22,7 @@
 
 Chatbot que responde mensagens do WhatsApp usando o **Llama 3 rodando localmente** com o [Ollama](https://ollama.com) — sem API paga e sem enviar as conversas para serviços de terceiros.
 
-## ⚙️ Como funciona
+## Como funciona
 
 ```
 WhatsApp ──► App.js (Node.js + Baileys) ──► App.py (Flask) ──► Ollama (Llama 3)
@@ -34,13 +34,13 @@ WhatsApp ──► App.js (Node.js + Baileys) ──► App.py (Flask) ──►
 - **`App.py`** é uma API Flask (`POST /responder`) que repassa o texto ao Ollama e retorna a resposta gerada pelo modelo.
 - O **Ollama** executa o Llama 3 na própria máquina.
 
-## 📦 Pré-requisitos
+## Pré-requisitos
 
 - [Node.js](https://nodejs.org) 18+
 - [Python](https://www.python.org) 3.10+
 - [Ollama](https://ollama.com) com o modelo baixado: `ollama pull llama3`
 
-## ▶️ Como rodar
+## Como rodar
 
 ```bash
 # 1. Instalar as dependências
@@ -59,7 +59,7 @@ npm start
 
 Na primeira execução aparece um **QR Code** no terminal: escaneie pelo WhatsApp em **Aparelhos conectados → Conectar um aparelho**.
 
-## ⚠️ Observações
+## Observações
 
 - A sessão do WhatsApp fica salva na pasta `auth_info/` (ignorada pelo Git). Para conectar outro número, apague essa pasta.
 - O bot responde a **todas** as mensagens recebidas pelo número conectado — use um número de teste.
